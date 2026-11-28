@@ -82,7 +82,8 @@ export class GracefulShutdownService implements BeforeApplicationShutdown {
       process.exit(0);
     } catch (error) {
       end();
-      this.prometheusManager.histogram().startTimer(GRACEFUL_SHUTDOWN_FAILED, { labels });
+
+      this.prometheusManager.counter().increment(GRACEFUL_SHUTDOWN_FAILED, { labels });
 
       this.countHandler.statusActiveProcess().then((results) => {
         this.logger.warn(GracefulShutdownMessages.ACTIVE_PROCESS_STATUS_MESSAGE, {

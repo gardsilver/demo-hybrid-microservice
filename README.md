@@ -206,20 +206,22 @@ curl -H "Authorization: Bearer $TOKEN" http://127.0.0.1:3000/api/app
 
 ```
 src/
-├── main.ts                    # Точка входа, bootstrap всех микросервисов
-├── main.module.ts             # Корневой модуль NestJS
+├── bootstrap/
+│   ├── bootstrap.ts                # Точка входа, bootstrap всех микросервисов
+│   ├── default-bootstrap-args.ts   # Инициализация ключевый сервисов до создания NestJS приложения
+│   └── bootstrap.module.ts         # Корневой модуль NestJS
 ├── core/
-│   ├── app/                   # Конфигурация, фабрики форматеров
-│   ├── api/                   # Бизнес-логика по транспортам (http/grpc/kafka/rabbit-mq/web-socket/common)
-│   └── repositories/postgres/ # Модели БД
-├── modules/                   # Переиспользуемые инфраструктурные и транспортные модули
-├── examples/integrations/     # Примеры клиентских интеграций
-└── health/                    # Health Check эндпоинты
-protos/                        # Protocol Buffer определения
-front/                         # Статические ресурсы и вьюхи (WebSocket-чат)
-migrations/                    # Sequelize-миграции
-deploy/                        # Docker и Docker Compose
-tests/                         # Моки и фабрики для тестов (сами тесты лежат рядом с исходниками в src/)
+│   ├── app/                        # Конфигурация, фабрики форматеров
+│   ├── api/                        # Бизнес-логика по транспортам (http/grpc/kafka/rabbit-mq/web-socket)
+│   └── repositories/postgres/      # Модели БД
+├── modules/                        # Переиспользуемые инфраструктурные и транспортные модули
+├── examples/integrations/          # Примеры клиентских интеграций
+└── health/                         # Health Check эндпоинты
+protos/                             # Protocol Buffer определения
+front/                              # Статические ресурсы и вьюхи (WebSocket-чат)
+migrations/                         # Sequelize-миграции
+deploy/                             # Docker и Docker Compose
+tests/                              # Моки и фабрики для тестов (сами тесты лежат рядом с исходниками в src/)
 ```
 
 
